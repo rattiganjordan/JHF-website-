@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+   JAMAICA HOCKEY FEDERATION — Official Website
+   index.html
+  ================================================================
+
+   Project  : Jamaica Hockey Federation (JHF) Official Website
+   URL      : https://jamaicahockeyfederation.org
+   Updated  : 2026
+
+   REPOSITORY STRUCTURE (recommended for GitHub Pages)
+   ----------------------------------------------------------------
+   /
+   ├── index.html          ← This file — all page markup
+   ├── styles.css          ← All styles (linked in <head>)
+   └── README.md           ← Project overview (optional)
+
+   EXTERNAL DEPENDENCIES (loaded via CDN — no local install needed)
+   ----------------------------------------------------------------
+   • Google Fonts — Bebas Neue, DM Sans, DM Serif Display
+     https://fonts.googleapis.com
+
+   NOTE ON EMAIL ADDRESSES
+   ----------------------------------------------------------------
+   Email addresses on this page were previously protected by
+   Cloudflare's email-obfuscation service (cf_email). If hosting
+   outside Cloudflare, replace the <span class="__cf_email__">
+   elements with plain mailto: links, e.g.:
+     <a href="mailto:info@jamaicahockeyfederation.org">
+       info@jamaicahockeyfederation.org
+     </a>
+
+   PAGE SECTIONS (in order)
+   ----------------------------------------------------------------
+   1.  <head>         — Meta tags, Open Graph, fonts, CSS link
+   2.  <nav>          — Fixed top navigation bar
+   3.  .mobile-menu   — Slide-down mobile navigation panel
+   4.  #hero          — Full-viewport hero with stats
+   5.  .ticker-wrap   — Scrolling news ticker band
+   6.  #news          — Latest news grid (3 articles)
+   7.  #instagram     — Instagram feed section (6-tile grid)
+   8.  #board         — Board of Directors (president + members)
+   9.  #teams         — National Teams (Men's & Women's)
+  10.  #get-involved  — 3-card "Get Involved" section
+  11.  #partners      — Official Memberships & Affiliations
+  12.  #clubs         — Field Hockey Clubs (tabbed Male/Female)
+  13.  #about         — About the JHF (history + flag graphic)
+  14.  #programs      — JHF Programmes (4-card grid)
+  15.  #events        — Upcoming Events list
+  16.  #contact       — Contact info & footer
+
+   JAVASCRIPT (inline at bottom of <body>)
+   ----------------------------------------------------------------
+   • Scroll Reveal    — IntersectionObserver adds .visible to .reveal
+   • Navbar Scroll    — Increases nav opacity after 60px scroll
+   • Mobile Menu      — toggleMenu() / closeMenu() via hamburger
+   • Clubs Tabs       — showTab(tab, btn) switches active panel
+  ================================================================
+-->
+<html lang="en">
+<head>
+
+  <!-- ============================================================
+       CHARSET & VIEWPORT
+       ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       SEO META TAGS
+       ============================================================ -->
+  <meta
+    name="description"
+    content="Jamaica Hockey Federation — the official governing body of field hockey in Jamaica. Member of FIH, PAHF and JOA since 1998."
+  >
+  <!-- Canonical URL prevents duplicate-content issues in search engines -->
+  <link rel="canonical" href="https://jamaicahockeyfederation.org">
+
+  <!-- ============================================================
+       OPEN GRAPH (Social sharing previews — Facebook, WhatsApp, etc.)
+       ============================================================ -->
+  <meta property="og:title"       content="Jamaica Hockey Federation — Official Field Hockey">
+  <meta property="og:description" content="Developing champions, growing the game, and representing Jamaica on the world stage.">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://jamaicahockeyfederation.org">
+
+  <!-- ============================================================
+       PAGE TITLE
+       ============================================================ -->
+  <title>Jamaica Hockey Federation — Official Field Hockey</title>
+
+  <!-- ============================================================
+       GOOGLE FONTS
+       Three typefaces used across the site:
+         • Bebas Neue       — Display headings, nav, stats
+         • DM Sans          — Body text, UI labels
+         • DM Serif Display — Card titles (news, events, board names)
+       preconnect hints reduce font-load latency.
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- ============================================================
+       MAIN STYLESHEET
+       All styles are in styles.css — see that file for full
+       documentation of every rule and section.
+       ============================================================ -->
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- ================================================================
+     NAV — Fixed top navigation bar
+     ================================================================
+     • .nav-logo       — JHF circular icon + wordmark
+     • .nav-links      — Horizontal anchor links (hidden on mobile)
+     • .nav-right      — Instagram handle + CTA + hamburger button
+     • id="navbar"     — Referenced by the navbar scroll JS below
+     aria-label gives screen readers a meaningful landmark label.
+     ================================================================ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+
+  <!-- Logo: circular gold icon with "JHF" + full name text stack -->
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">JHF</div>
+    <div>
+      <div class="nav-logo-text">Jamaica Field Hockey</div>
+      <div class="nav-logo-sub">Federation · Field Hockey</div>
+    </div>
+  </a>
+
+  <!-- Desktop navigation links (hidden below 1100px) -->
+  <ul class="nav-links">
+    <li><a href="#news">News</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#board">Board</a></li>
+    <li><a href="#teams">Teams</a></li>
+    <li><a href="#clubs">Clubs</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- Right cluster: Instagram handle, CTA button, hamburger -->
+  <div class="nav-right">
+    <!-- Instagram icon + handle — links to JHF Instagram profile -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="nav-ig">
+      <!-- Inline SVG: Instagram rounded-square icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      @hockeyjamaica
+    </a>
+
+    <!-- Primary CTA button — scrolls to #contact for registration -->
+    <a href="#contact" class="nav-cta">Join / Register</a>
+
+    <!-- Hamburger button — visible on mobile only (CSS: display:none → flex)
+         onclick calls toggleMenu() defined in the script block below -->
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================================================================
+     MOBILE MENU — Full-width dropdown panel
+     ================================================================
+     • Hidden by default; JS adds/removes .open class
+     • Each link calls closeMenu() to collapse the panel after click
+     • id="mobileMenu" is targeted by toggleMenu() / closeMenu()
+     ================================================================ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#news"      onclick="closeMenu()">News</a>
+  <a href="#instagram" onclick="closeMenu()">Instagram</a>
+  <a href="#board"     onclick="closeMenu()">Board of Directors</a>
+  <a href="#teams"     onclick="closeMenu()">National Teams</a>
+  <a href="#clubs"     onclick="closeMenu()">Field Hockey Clubs</a>
+  <a href="#programs"  onclick="closeMenu()">Programs</a>
+  <a href="#events"    onclick="closeMenu()">Events</a>
+  <a href="#contact"   onclick="closeMenu()">Contact</a>
+</div>
+
+
+<!-- ================================================================
+     HERO SECTION
+     ================================================================
+     Full-viewport landing section with:
+       • .hero-bg      — Multi-layer radial + linear gradient
+       • .hero-pattern — 45° diagonal stripe texture overlay (4% opacity)
+       • .hero-content — Main heading, subtext, CTA buttons
+       • .hero-stats   — 3 KPI stats (FIH / CAC / Clubs) bottom-right
+     All child elements use CSS fadeUp animation with staggered delays.
+     ================================================================ -->
+<section id="hero">
+  <!-- Background gradient layer -->
+  <div class="hero-bg"></div>
+  <!-- Diagonal stripe texture overlay -->
+  <div class="hero-pattern"></div>
+
+  <!-- Main content -->
+  <div class="hero-content">
+    <!-- Animated status badge with pulsing green dot (CSS ::before) -->
+    <div class="hero-badge">Official Governing Body of Field Hockey in Jamaica</div>
+
+    <!-- Main heading — uses .gold and .outline span classes for styled words -->
+    <h1>JAMAICA<br><span class="gold">FIELD</span><br><span class="outline">HOCKEY</span></h1>
+
+    <p class="hero-sub">
+      Developing champions, growing the game, and representing Jamaica on the world stage since 1903.
+      From Kingston to the Pan American Games — we play with heart.
+    </p>
+
+    <!-- CTA button row — primary (gold fill) + outline (ghost) -->
+    <div class="hero-actions">
+      <a href="#news"  class="btn-primary">Latest News</a>
+      <a href="#clubs" class="btn-outline">Find a Club</a>
+    </div>
+  </div>
+
+  <!-- Stats cluster — absolutely positioned bottom-right on desktop -->
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">FIH</div><div class="stat-label">Member</div></div>
+    <div class="stat"><div class="stat-num">CAC</div><div class="stat-label">Qualified</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Clubs</div></div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     TICKER / NEWS BAND
+     ================================================================
+     Full-width green scrolling ticker beneath the hero.
+     Content is duplicated (×2) so the CSS animation loops
+     seamlessly — ticker animates translateX(0) → translateX(-50%).
+     To update news items, edit both the first and second copy.
+     ================================================================ -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <!-- First copy -->
+    <span class="ticker-item">Jamaica qualifies for CAC Games — field hockey</span>
+    <span class="ticker-item">ISSA U19 Boys &amp; Girls Competition 2026</span>
+    <span class="ticker-item">Denbigh High &amp; JC dominate U19 opener</span>
+    <span class="ticker-item">Follow @hockeyjamaica on Instagram</span>
+    <span class="ticker-item">Mona Field Hockey Facility — international-standard AstroTurf, Kingston 7</span>
+    <span class="ticker-item">Pan American Field Hockey Federation member</span>
+    <!-- Duplicate copy — required for seamless animation loop -->
+    <span class="ticker-item">Jamaica qualifies for CAC Games — field hockey</span>
+    <span class="ticker-item">ISSA U19 Boys &amp; Girls Competition 2026</span>
+    <span class="ticker-item">Denbigh High &amp; JC dominate U19 opener</span>
+    <span class="ticker-item">Follow @hockeyjamaica on Instagram</span>
+    <span class="ticker-item">Mona Field Hockey Facility — international-standard AstroTurf, Kingston 7</span>
+    <span class="ticker-item">Pan American Field Hockey Federation member</span>
+  </div>
+</div>
+
+
+<!-- ================================================================
+     NEWS SECTION
+     ================================================================
+     Asymmetric 3-column grid:
+       • First card (.featured) spans 2 rows — the lead story
+       • Two smaller cards fill the right column
+     Each card is an <a> linking to the full article.
+     .reveal class triggers scroll animation via IntersectionObserver.
+     ================================================================ -->
+<section id="news">
+  <div class="section-label reveal">Latest News</div>
+  <h2 class="reveal">FROM THE <span class="green">FIELD</span></h2>
+  <p class="section-intro reveal">
+    Stay up to date with the latest from the Jamaica Hockey Federation —
+    match results, programme updates, and national team news.
+  </p>
+
+  <div class="news-grid reveal">
+
+    <!-- FEATURED CARD — spans 2 rows (grid-row: span 2) -->
+    <a href="https://jamaicahockeyfederation.org/jamaica-qualifies-for-field-hockey-at-cac-games/"
+       class="news-card featured" target="_blank">
+      <!-- Emoji placeholder — replace with <img> when real photo available -->
+      <div class="news-img" style="background:linear-gradient(135deg,#00541e,#0a3a0a);">🏑</div>
+      <div class="news-body">
+        <span class="news-tag">National Team</span>
+        <div class="news-title">Jamaica Qualifies for Field Hockey at CAC Games</div>
+        <div class="news-excerpt">
+          Hamilton, Bermuda — The Jamaica Men's National Field Hockey Team secured automatic
+          qualification to the Central American and Caribbean Games, showcasing the federation's
+          growing international presence.
+        </div>
+        <div class="news-meta">March 2026 · National Team</div>
+      </div>
+    </a>
+
+    <!-- SECONDARY CARD 1 -->
+    <a href="https://jamaicahockeyfederation.org/denbigh-high-jc-start-off-issa-u19-hockey-competition-in-style/"
+       class="news-card" target="_blank">
+      <div class="news-img" style="background:linear-gradient(135deg,#1a3a0a,#0a2a1a);height:220px;">🎓</div>
+      <div class="news-body">
+        <span class="news-tag">Youth</span>
+        <div class="news-title">Denbigh High &amp; JC Start ISSA U19 in Style</div>
+        <div class="news-excerpt">
+          The ISSA/JHF Under-19 High School field hockey competition kicks off with commanding performances.
+        </div>
+        <div class="news-meta">March 2026 · Youth Field Hockey</div>
+      </div>
+    </a>
+
+    <!-- SECONDARY CARD 2 -->
+    <a href="https://jamaicahockeyfederation.org/2023-issa-u19-boys-girls-hockey-competition/"
+       class="news-card" target="_blank">
+      <div class="news-img" style="background:linear-gradient(135deg,#2a2a0a,#1a3a0a);height:220px;">🏆</div>
+      <div class="news-body">
+        <span class="news-tag">Competition</span>
+        <div class="news-title">2026 ISSA U19 Boys &amp; Girls Field Hockey Competition</div>
+        <div class="news-excerpt">
+          Mona, Kingston — The JHF is thrilled to announce the 2026 ISSA U19 field hockey competition schedule.
+        </div>
+        <div class="news-meta">March 2026 · ISSA</div>
+      </div>
+    </a>
+
+  </div><!-- /.news-grid -->
+
+  <div style="margin-top:40px;text-align:center;">
+    <a href="https://jamaicahockeyfederation.org/news/" target="_blank" class="btn-outline">View All News</a>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     INSTAGRAM SECTION
+     ================================================================
+     Curated 6-tile photo grid (3 cols on tablet, 2 on mobile)
+     linking to @hockeyjamaica.
+
+     Each .ig-post is an anchor with:
+       • A background image or gradient (inline style)
+       • An .ig-overlay dark scrim revealed on :hover
+       • An .ig-post-meta block that fades in on :hover
+
+     The large .ig-bar beneath shows follower/post stats.
+
+     NOTE: Several posts use heavy inline styles for gradients
+     and dimensions. These work fine but could be moved to
+     named CSS classes in a future refactor.
+     ================================================================ -->
+<section id="instagram">
+
+  <!-- Header row: section label + heading (left) | IG button (right) -->
+  <div class="ig-header reveal">
+    <div>
+      <div class="section-label">Social Media</div>
+      <h2>FOLLOW THE <span class="green">ACTION</span></h2>
+      <p style="font-size:15px;color:rgba(250,250,248,0.55);font-weight:300;margin-top:-12px;">
+        Live from the Mona AstroTurf and beyond — follow us on Instagram for match day content,
+        training clips, and national team news.
+      </p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <!-- Gradient pill button — Instagram brand colours -->
+      <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-handle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        @hockeyjamaica
+      </a>
+    </div>
+  </div>
+
+  <!-- IG PHOTO GRID — 3 columns on desktop, fewer on smaller screens -->
+  <!-- NOTE: This grid overrides .ig-grid with an inline 3-col style.
+       The CSS .ig-grid sets 6 columns — kept for the stats bar alignment.
+       This inner grid is intentionally 3-col for the photo layout. -->
+  <div class="ig-grid reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px;">
+
+    <!-- POST 1 — Michael Blair, President announcement -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-post"
+       style="position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#111;">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+                  background:linear-gradient(135deg,#1a1a08,#2a2500);font-size:48px;">👔</div>
+      <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+                                      display:flex;align-items:flex-end;padding:14px;
+                                      transition:background 0.3s;flex-direction:column;justify-content:flex-end;">
+        <div class="ig-post-meta" style="opacity:0;transition:opacity 0.3s;width:100%;">
+          <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;
+                      text-transform:uppercase;margin-bottom:4px;">🏑 Michael Blair</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.8);">
+            President — Jamaica Hockey Federation 2026 🇯🇲 #FieldHockey #JHF
+          </div>
+        </div>
+      </div>
+      <!-- Role badge — top-left of the photo tile -->
+      <div style="position:absolute;top:10px;left:10px;background:var(--gold);color:var(--black);
+                  font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+                  padding:3px 8px;border-radius:1px;">President</div>
+    </a>
+
+    <!-- POST 2 — Cristina Edwards, VP (Female) -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-post"
+       style="position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#111;">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+                  background:linear-gradient(135deg,#0a2a0f,#003d18);font-size:48px;">⭐</div>
+      <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+                                      display:flex;align-items:flex-end;padding:14px;
+                                      transition:background 0.3s;flex-direction:column;justify-content:flex-end;">
+        <div class="ig-post-meta" style="opacity:0;transition:opacity 0.3s;width:100%;">
+          <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;
+                      text-transform:uppercase;margin-bottom:4px;">⭐ Cristina Edwards</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.8);">
+            VP (Female) — JHF Board 2026 🇯🇲 #WomenInHockey #JHF
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:10px;background:var(--green);color:#fff;
+                  font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+                  padding:3px 8px;border-radius:1px;">VP Female</div>
+    </a>
+
+    <!-- POST 3 — Leighton McKellar, VP (Male) -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-post"
+       style="position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#111;">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+                  background:linear-gradient(135deg,#14100a,#2a1f00);font-size:48px;">🏑</div>
+      <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+                                      display:flex;align-items:flex-end;padding:14px;
+                                      transition:background 0.3s;flex-direction:column;justify-content:flex-end;">
+        <div class="ig-post-meta" style="opacity:0;transition:opacity 0.3s;width:100%;">
+          <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;
+                      text-transform:uppercase;margin-bottom:4px;">🏑 Leighton McKellar</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.8);">
+            VP (Male) — JHF Board 2026 🇯🇲 #FieldHockey #JHF
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:10px;background:#c2860a;color:#fff;
+                  font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+                  padding:3px 8px;border-radius:1px;">VP Male</div>
+    </a>
+
+    <!-- POST 4 — Simone Roberts, Treasurer -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-post"
+       style="position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#111;">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+                  background:linear-gradient(135deg,#0a1a2a,#001a3d);font-size:48px;">💰</div>
+      <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+                                      display:flex;align-items:flex-end;padding:14px;
+                                      transition:background 0.3s;flex-direction:column;justify-content:flex-end;">
+        <div class="ig-post-meta" style="opacity:0;transition:opacity 0.3s;width:100%;">
+          <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;
+                      text-transform:uppercase;margin-bottom:4px;">💰 Simone Roberts</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.8);">
+            Treasurer — JHF Board 2026 🇯🇲 #FieldHockey #JHF
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:10px;background:#1e40af;color:#fff;
+                  font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+                  padding:3px 8px;border-radius:1px;">Treasurer</div>
+    </a>
+
+    <!-- POST 5 — Shenice Campbell, Honorary Secretary -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-post"
+       style="position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#111;">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+                  background:linear-gradient(135deg,#1a0a2a,#3d0060);font-size:48px;">📋</div>
+      <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+                                      display:flex;align-items:flex-end;padding:14px;
+                                      transition:background 0.3s;flex-direction:column;justify-content:flex-end;">
+        <div class="ig-post-meta" style="opacity:0;transition:opacity 0.3s;width:100%;">
+          <div style="font-size:11px;font-weight:700;color:#fff;letter-spacing:1.5px;
+                      text-transform:uppercase;margin-bottom:4px;">📋 Shenice Campbell</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.8);">
+            Honorary Secretary — JHF Board 2026 🇯🇲 #FieldHockey #JHF
+          </div>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:10px;background:#7c3aed;color:#fff;
+                  font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+                  padding:3px 8px;border-radius:1px;">Secretary</div>
+    </a>
+
+    <!-- POST 6 — CAC Games qualification video/highlight tile -->
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="ig-post"
+       style="position:relative;aspect-ratio:1;overflow:hidden;display:block;
+              background:linear-gradient(135deg,#003d18,#007a30);">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+                  flex-direction:column;gap:8px;">
+        <div style="font-size:40px;">🏆</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+                    color:#fff;text-align:center;">CAC Games<br>Qualified</div>
+      </div>
+      <div class="ig-overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0);
+                                      display:flex;align-items:center;justify-content:center;
+                                      transition:background 0.3s;">
+        <div class="ig-stats">
+          <span>▶ Watch</span>
+        </div>
+      </div>
+      <div style="position:absolute;top:10px;left:10px;background:var(--gold);color:var(--black);
+                  font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+                  padding:3px 8px;border-radius:1px;">🎬 Highlight</div>
+    </a>
+
+  </div><!-- /.ig-grid -->
+
+  <!-- Stats bar: aggregate Instagram account metrics -->
+  <div class="ig-bar">
+    <div class="ig-stat">
+      <div class="ig-stat-num">1.2K+</div>
+      <div class="ig-stat-lbl">Followers</div>
+    </div>
+    <div class="ig-stat">
+      <div class="ig-stat-num">200+</div>
+      <div class="ig-stat-lbl">Posts</div>
+    </div>
+    <div class="ig-stat">
+      <div class="ig-stat-num">26+</div>
+      <div class="ig-stat-lbl">Years of Hockey</div>
+    </div>
+    <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="btn-primary">
+      Follow @hockeyjamaica
+    </a>
+  </div>
+
+</section>
+
+
+<!-- ================================================================
+     BOARD OF DIRECTORS
+     ================================================================
+     President card (full-width) followed by a 3-column photo card
+     grid for VP, Treasurer, and Secretary positions.
+
+     .board-pres-card  — Wide 2-col layout: photo left | bio right
+     .board-photo-card — Portrait card: photo (3:4 ratio) + bio text
+
+     Email links use Cloudflare email-obfuscation encoding.
+     Replace with plain mailto: links if hosting without Cloudflare.
+     ================================================================ -->
+<section id="board">
+  <div class="section-label reveal">Leadership</div>
+  <h2 class="reveal">BOARD OF <span class="green">DIRECTORS</span></h2>
+  <p class="section-intro reveal">
+    The Jamaica Hockey Federation is governed by a committed board of directors, elected to lead
+    the sport forward at every level across Jamaica.
+  </p>
+
+  <!-- PRESIDENT CARD — spans full grid width -->
+  <div class="board-grid reveal">
+    <div class="board-pres-card">
+      <!-- Left: photo column -->
+      <div class="board-pres-photo">
+        <!-- Replace src with actual president photo when available.
+             alt text describes the person for screen readers. -->
+        <div class="board-photo-placeholder">MB</div>
+      </div>
+      <!-- Right: bio content -->
+      <div class="board-pres-body">
+        <span class="board-pres-tag2">President</span>
+        <div class="board-pres-name">Michael Blair</div>
+        <div class="board-pres-role-lbl">President, Jamaica Hockey Federation</div>
+        <p class="board-pres-bio">
+          Leading the Jamaica Hockey Federation with vision and dedication, Michael Blair heads
+          the JHF's mission to elevate field hockey nationally and internationally. He oversees
+          all federation affairs and represents Jamaica within the PAHF and FIH frameworks,
+          working tirelessly to ensure the sport continues to grow at every level across the island.
+        </p>
+        <!-- NOTE: Email encoded by Cloudflare. Replace with plain mailto: for non-CF hosting. -->
+        <a href="mailto:president@jamaicahockeyfederation.org" class="board-pres-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          president@jamaicahockeyfederation.org
+        </a>
+      </div>
+    </div>
+
+    <!-- VP FEMALE — Portrait photo card -->
+    <div class="board-photo-card">
+      <div class="board-photo-wrap">
+        <div class="board-photo-placeholder">CE</div>
+        <div class="board-photo-overlay">
+          <div class="board-photo-name">Cristina Edwards</div>
+          <div class="board-photo-role">Vice President (Female)</div>
+        </div>
+        <span class="board-photo-badge" style="background:var(--green);">VP Female</span>
+      </div>
+      <div class="board-photo-body">
+        <p class="board-photo-bio">
+          As Vice President (Female), Cristina Edwards champions the development of women's field
+          hockey in Jamaica — overseeing the women's national team programme, women's club league,
+          and the ISSA Girls' U19 pipeline.
+        </p>
+      </div>
+    </div>
+
+    <!-- VP MALE — Portrait photo card -->
+    <div class="board-photo-card">
+      <div class="board-photo-wrap">
+        <div class="board-photo-placeholder">LM</div>
+        <div class="board-photo-overlay">
+          <div class="board-photo-name">Leighton McKellar</div>
+          <div class="board-photo-role">Vice President (Male)</div>
+        </div>
+        <span class="board-photo-badge" style="background:#c2860a;">VP Male</span>
+      </div>
+      <div class="board-photo-body">
+        <p class="board-photo-bio">
+          Leighton McKellar serves as Vice President (Male), overseeing the men's hockey development
+          programmes, national team support, and club operations — bringing decades of experience
+          in Jamaican field hockey to the board.
+        </p>
+      </div>
+    </div>
+
+    <!-- TREASURER — Portrait photo card -->
+    <div class="board-photo-card">
+      <div class="board-photo-wrap">
+        <div class="board-photo-placeholder">SR</div>
+        <div class="board-photo-overlay">
+          <div class="board-photo-name">Simone Roberts</div>
+          <div class="board-photo-role">Treasurer</div>
+        </div>
+        <span class="board-photo-badge" style="background:#1e40af;color:#fff;">Treasurer</span>
+      </div>
+      <div class="board-photo-body">
+        <p class="board-photo-bio">
+          Simone Roberts manages the financial affairs of the Jamaica Hockey Federation, ensuring
+          fiscal responsibility and transparent reporting across all JHF programmes and operations.
+        </p>
+      </div>
+    </div>
+
+    <!-- SECRETARY — Portrait photo card -->
+    <div class="board-photo-card">
+      <div class="board-photo-wrap">
+        <div class="board-photo-placeholder">SC</div>
+        <div class="board-photo-overlay">
+          <div class="board-photo-name">Shenice Campbell</div>
+          <div class="board-photo-role">Honorary Secretary</div>
+        </div>
+        <span class="board-photo-badge" style="background:#7c3aed;color:#fff;">Secretary</span>
+      </div>
+      <div class="board-photo-body">
+        <p class="board-photo-bio">
+          As Honorary Secretary of the JHF, Shenice Campbell manages all official correspondence,
+          records, and governance coordination — keeping the federation's operations organised and transparent.
+        </p>
+      </div>
+    </div>
+
+  </div><!-- /.board-grid -->
+
+  <div style="margin-top:40px;text-align:center;">
+    <a href="https://jamaicahockeyfederation.org/board-members/" target="_blank" class="btn-outline">
+      Full Board Details
+    </a>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     NATIONAL TEAMS
+     ================================================================
+     Side-by-side cards for Men's and Women's national teams.
+       .team-card.men    — gold top border
+       .team-card.women  — green top border
+     Each card contains: emoji, name, nickname, description,
+     3 KPI stats, and a bulleted achievement list.
+     ================================================================ -->
+<section id="teams">
+  <div class="section-label reveal">Represent Jamaica</div>
+  <h2 class="reveal">NATIONAL <span class="green">TEAMS</span></h2>
+  <p class="section-intro reveal">
+    Jamaica competes on the regional and international stage through our Men's and Women's
+    national field hockey programmes — proudly representing the island in FIH, PAHF, and CAC competitions.
+  </p>
+
+  <div class="teams-grid reveal">
+
+    <!-- MEN'S TEAM CARD — gold top border (.men) -->
+    <div class="team-card men">
+      <span class="team-emoji">🏑</span>
+      <div class="team-name">Men's National Team</div>
+      <div class="team-nickname">The Reggae Boys of Field Hockey</div>
+      <p class="team-desc">
+        Jamaica's Men's National Field Hockey Team has earned automatic qualification to the Central
+        American and Caribbean (CAC) Games, representing the island against the region's best. Trained
+        at the Mona Field Hockey Facility and guided by dedicated coaching staff, the men's programme
+        continues to grow on the international stage.
+      </p>
+      <!-- 3 KPI stats -->
+      <div class="team-stats-row">
+        <div class="team-stat"><div class="team-stat-n">CAC</div><div class="team-stat-l">Games Qualified</div></div>
+        <div class="team-stat"><div class="team-stat-n">PAHF</div><div class="team-stat-l">Member</div></div>
+        <div class="team-stat"><div class="team-stat-n">FIH</div><div class="team-stat-l">Affiliated</div></div>
+      </div>
+      <!-- Achievement bullet list -->
+      <ul class="team-achievements">
+        <li>Automatic CAC Games qualification secured — 2026</li>
+        <li>Competing in Pan American Hockey Federation events</li>
+        <li>Home base: Mona Field Hockey Facility, Kingston 7</li>
+        <li>Jamaica Olympic Association member squad</li>
+      </ul>
+    </div>
+
+    <!-- WOMEN'S TEAM CARD — green top border (.women) -->
+    <div class="team-card women">
+      <span class="team-emoji">⭐</span>
+      <div class="team-name">Women's National Team</div>
+      <div class="team-nickname">The Golden Blades</div>
+      <p class="team-desc">
+        Jamaica's Women's National Field Hockey Team is a growing force in Caribbean field hockey,
+        competing at the regional level and developing a pipeline of talented players through the JHF's
+        women's programme. Under the guidance of VP Cristina Edwards and dedicated coaches, the women's
+        team continues to build toward greater international representation.
+      </p>
+      <div class="team-stats-row">
+        <div class="team-stat"><div class="team-stat-n">CAC</div><div class="team-stat-l">Region</div></div>
+        <div class="team-stat"><div class="team-stat-n">PAHF</div><div class="team-stat-l">Competing</div></div>
+        <div class="team-stat"><div class="team-stat-n">JHF</div><div class="team-stat-l">Developed</div></div>
+      </div>
+      <ul class="team-achievements">
+        <li>Women's senior league active at Mona Field Hockey Facility</li>
+        <li>ISSA Girls' U19 competition pipeline</li>
+        <li>Growing women's club base — 4+ active clubs</li>
+        <li>Supported by VP (Female) Christina Edwards</li>
+      </ul>
+    </div>
+
+  </div><!-- /.teams-grid -->
+
+  <div style="margin-top:40px;text-align:center;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="https://jamaicahockeyfederation.org/" target="_blank" class="btn-primary">National Team Info</a>
+    <a href="#contact" class="btn-outline">National Team Trials</a>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     GET INVOLVED
+     ================================================================
+     3 call-to-action cards with large decorative numbers (01–03).
+     Each entire card is an anchor element — it slides right on hover.
+       01 — Play the Game (links to #clubs)
+       02 — Coach & Officiate (links to JHF committees page)
+       03 — Support & Sponsor (links to #contact)
+     ================================================================ -->
+<section id="get-involved">
+  <div class="section-label reveal">Take Action</div>
+  <h2 class="reveal">GET <span class="green">INVOLVED</span></h2>
+  <p class="section-intro reveal">
+    Whether you're a player, coach, official, or supporter — there's a place for you in
+    Jamaican field hockey. Find your path into the game.
+  </p>
+
+  <div class="involved-grid reveal">
+
+    <!-- 01 — Play the Game -->
+    <a href="#clubs" class="involved-card">
+      <div class="involved-number">01</div>
+      <div class="involved-title">Play the Game</div>
+      <p class="involved-desc">
+        Join one of Jamaica's 12+ field hockey clubs. From beginners to competitive seniors,
+        there's a team for every skill level at Mona Field Hockey Facility and beyond.
+      </p>
+      <span class="involved-action">Find a Club →</span>
+    </a>
+
+    <!-- 02 — Coach & Officiate -->
+    <a href="https://jamaicahockeyfederation.org/committees/" target="_blank" class="involved-card">
+      <div class="involved-number">02</div>
+      <div class="involved-title">Coach &amp; Officiate</div>
+      <p class="involved-desc">
+        Become a certified field hockey coach or umpire through the JHF. Help develop the next
+        generation of Jamaican players and contribute to the growth of the game.
+      </p>
+      <span class="involved-action">Get Certified →</span>
+    </a>
+
+    <!-- 03 — Support & Sponsor -->
+    <a href="#contact" class="involved-card">
+      <div class="involved-number">03</div>
+      <div class="involved-title">Support &amp; Sponsor</div>
+      <p class="involved-desc">
+        Partner with the Jamaica Hockey Federation to invest in youth development, national team
+        programmes, and facility upgrades. Help Jamaica compete on the world stage.
+      </p>
+      <span class="involved-action">Partner With Us →</span>
+    </a>
+
+  </div><!-- /.involved-grid -->
+</section>
+
+
+<!-- ================================================================
+     PARTNERS & AFFILIATIONS
+     ================================================================
+     Minimal section showing the four key institutional relationships
+     as styled text badges. Each links to the partner organisation's
+     official website.
+     ================================================================ -->
+<section id="partners">
+  <div class="partners-label">Official Memberships &amp; Affiliations</div>
+  <div class="partners-row">
+    <a href="https://www.fih.hockey"       target="_blank" class="partner-badge">FIH · International Field Hockey Federation</a>
+    <a href="https://www.panamhockey.org"  target="_blank" class="partner-badge">PAHF · Pan American Field Hockey</a>
+    <a href="https://www.joa.org.jm"       target="_blank" class="partner-badge">JOA · Jamaica Olympic Association</a>
+    <a href="https://www.issa.edu.jm"      target="_blank" class="partner-badge">ISSA · Inter-Secondary Schools</a>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     CLUBS SECTION (TABBED)
+     ================================================================
+     Tab switcher controlled by showTab(tab, btn) in the script.
+     • #tab-male   — 6 male senior clubs
+     • #tab-female — 5 female senior clubs
+
+     The active panel has class .active and displays as a 3-col grid.
+     All competitive play takes place at Mona Field Hockey Facility.
+     ================================================================ -->
+<section id="clubs">
+  <div class="section-label reveal">Club Corner</div>
+  <h2 class="reveal">FIELD HOCKEY <span class="green">CLUBS</span></h2>
+  <p class="section-intro reveal">
+    Jamaica's field hockey community includes active male and female senior clubs all competing
+    at the Mona Field Hockey Facility, Kingston 7. Find your club and join the game.
+  </p>
+
+  <!-- Tab buttons — onclick calls showTab(tabName, buttonElement) -->
+  <div class="clubs-tabs reveal">
+    <button class="clubs-tab active" id="tab-btn-male"   onclick="showTab('male',   this)">🏑 Male Clubs</button>
+    <button class="clubs-tab"        id="tab-btn-female" onclick="showTab('female', this)">⭐ Female Clubs</button>
+  </div>
+
+  <!-- MALE CLUBS PANEL (default active) -->
+  <div class="clubs-panel active" id="tab-male">
+
+    <div class="club-card">
+      <div class="club-icon">🏑</div>
+      <div class="club-name">St. Andrew Field Hockey Club</div>
+      <div class="club-desc">One of Jamaica's most established field hockey clubs, with a long history of competitive play and national team contributions at the Mona Field Hockey Facility.</div>
+      <span class="club-tag">Male · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">⚡</div>
+      <div class="club-name">Sharpe's Rebels HC</div>
+      <div class="club-desc">A formidable force in Jamaican field hockey, known for competitive spirit and a strong tradition of developing players for the national programme.</div>
+      <span class="club-tag">Male · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🏔️</div>
+      <div class="club-name">Munro HC</div>
+      <div class="club-desc">Representing the Munro field hockey tradition, this senior club brings determination and skill to the JHF men's league throughout the competitive season.</div>
+      <span class="club-tag">Male · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🧭</div>
+      <div class="club-name">Explorers HC</div>
+      <div class="club-desc">Pushing the boundaries of Jamaican field hockey, Explorers HC competes in the men's senior league with ambition and a growing pool of talented players.</div>
+      <span class="club-tag">Male · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🛡️</div>
+      <div class="club-name">Raiders United HC</div>
+      <div class="club-desc">United in purpose and competitive by nature, Raiders United HC is an active force in the JHF men's senior league, contributing to the depth and quality of Jamaican club hockey.</div>
+      <span class="club-tag">Male · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🎪</div>
+      <div class="club-name">Circus HC</div>
+      <div class="club-desc">Bringing flair and competitive energy to the JHF men's league, Circus HC is a distinctive presence in Jamaican club field hockey with a dedicated roster of senior players.</div>
+      <span class="club-tag">Male · Senior</span>
+    </div>
+
+  </div><!-- /#tab-male -->
+
+  <!-- FEMALE CLUBS PANEL (hidden until tab click) -->
+  <div class="clubs-panel" id="tab-female">
+
+    <div class="club-card">
+      <div class="club-icon">🌟</div>
+      <div class="club-name">St. Andrew Strikers HC</div>
+      <div class="club-desc">A leading women's field hockey club in Jamaica, the St. Andrew Strikers compete with strength and consistency in the JHF women's senior league.</div>
+      <span class="club-tag">Female · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🧭</div>
+      <div class="club-name">Explorers HC</div>
+      <div class="club-desc">The women's Explorers HC bring tenacity and talent to the JHF women's league, developing players and contributing to the growth of women's field hockey across Jamaica.</div>
+      <span class="club-tag">Female · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🌺</div>
+      <div class="club-name">Tropics HC</div>
+      <div class="club-desc">Capturing the spirit of Jamaica, Tropics HC competes in the women's senior league with passion and a commitment to developing high-quality female field hockey players.</div>
+      <span class="club-tag">Female · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">🏆</div>
+      <div class="club-name">Excelsior HC</div>
+      <div class="club-desc">Striving ever upward, Excelsior HC is a proud member of the JHF women's senior league, with a strong club culture and a track record of producing competitive players.</div>
+      <span class="club-tag">Female · Senior</span>
+    </div>
+
+    <div class="club-card">
+      <div class="club-icon">⚡</div>
+      <div class="club-name">Sharpe's Rebels HC</div>
+      <div class="club-desc">The women's arm of the Sharpe's Rebels brings the same competitive fire to the women's league, maintaining a strong tradition of excellence in Jamaican field hockey.</div>
+      <span class="club-tag">Female · Senior</span>
+    </div>
+
+  </div><!-- /#tab-female -->
+
+  <!-- Info note with contact details for joining a club -->
+  <div class="clubs-note reveal">
+    <strong style="color:var(--gold);">Want to join a field hockey club?</strong>
+    Contact the JHF at
+    <a href="mailto:info@jamaicahockeyfederation.org">info@jamaicahockeyfederation.org</a>
+    or call <a href="tel:+18767024497">(876) 702-4497</a>.
+    Full club details and contacts are at
+    <a href="https://jamaicahockeyfederation.org/our-club/" target="_blank">
+      jamaicahockeyfederation.org/our-club
+    </a>.
+    All competitive play takes place at the Mona Field Hockey Facility, Kingston 7.
+  </div>
+</section>
+
+
+<!-- ================================================================
+     ABOUT SECTION
+     ================================================================
+     Two-column layout (50/50, CSS grid in #about):
+       Left  — .about-visual : CSS Jamaican flag + "1998" accent box
+       Right — .about-text   : Organisation history paragraphs
+                               + FIH/PAHF/JOA membership badges
+     ================================================================ -->
+<section id="about">
+
+  <!-- LEFT: Stylised Jamaican flag graphic -->
+  <div class="about-visual reveal">
+    <!-- CSS flag: black / green / gold horizontal stripes -->
+    <div class="about-flag">
+      <!-- JHF initials medallion centred on the flag -->
+      <div class="flag-emblem">JHF</div>
+    </div>
+    <!-- Gold accent square — overlaps bottom-right of the flag -->
+    <div class="about-accent">
+      <div class="about-accent-num">1998</div>
+      <div class="about-accent-txt">Est. JHF</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: About text -->
+  <div class="about-text reveal">
+    <div class="section-label">About the JHF</div>
+    <h2>PROUD TO<br>REPRESENT<br><span class="green">JAMAICA</span></h2>
+    <p>
+      The Jamaica Hockey Federation (JHF) was formed on January 31, 1998, through the amalgamation
+      of the Jamaica Men's Field Hockey Association and the Jamaica Women's Field Hockey Association —
+      though field hockey has been recorded in Jamaica since 1903.
+    </p>
+    <p>
+      The JHF is affiliated with the International Hockey Federation (FIH), the Pan American Hockey
+      Federation (PAHF), and the Jamaica Olympic Association (JOA). Our headquarters at the Mona Field
+      Hockey Facility in Kingston 7 features an international-standard, all-weather artificial playing surface.
+    </p>
+    <p>
+      We are committed to growing the game at every level: from ISSA school competitions to 12+
+      community clubs and competitive national teams on the regional and international stage.
+    </p>
+    <!-- Membership badge row -->
+    <div class="about-memberships">
+      <div class="membership-badge">FIH Member</div>
+      <div class="membership-badge">PAHF Affiliate</div>
+      <div class="membership-badge">JOA Member</div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ================================================================
+     PROGRAMS SECTION
+     ================================================================
+     4-column card grid highlighting the four main JHF programmes.
+     Each card links to the relevant section of the main website.
+     ================================================================ -->
+<section id="programs">
+  <div class="section-label reveal">What We Offer</div>
+  <h2 class="reveal">OUR <span class="green">PROGRAMS</span></h2>
+  <p class="section-intro reveal">
+    From grassroots youth development to elite national teams, the JHF has a field hockey
+    pathway for every level of player.
+  </p>
+
+  <div class="programs-grid reveal">
+
+    <div class="program-card">
+      <span class="program-icon">⚡</span>
+      <div class="program-title">Youth Development</div>
+      <div class="program-desc">Introducing the next generation of Jamaican field hockey players through ISSA school competitions, clinics, and structured coaching programmes.</div>
+      <a href="https://jamaicahockeyfederation.org/youth-development/" target="_blank" class="program-link">Learn More →</a>
+    </div>
+
+    <div class="program-card">
+      <span class="program-icon">🏑</span>
+      <div class="program-title">National Teams</div>
+      <div class="program-desc">Men's and Women's national teams competing at PAHF and FIH events, including CAC Games qualification and Pan American tournaments.</div>
+      <a href="https://jamaicahockeyfederation.org/" target="_blank" class="program-link">Learn More →</a>
+    </div>
+
+    <div class="program-card">
+      <span class="program-icon">🏢</span>
+      <div class="program-title">Business House Field Hockey</div>
+      <div class="program-desc">Competitive league field hockey for corporate teams, promoting the sport across Jamaica's business community.</div>
+      <a href="https://jamaicahockeyfederation.org/business-house-hockey/" target="_blank" class="program-link">Learn More →</a>
+    </div>
+
+    <div class="program-card">
+      <span class="program-icon">🎖️</span>
+      <div class="program-title">Veterans Corner</div>
+      <div class="program-desc">Celebrating the legends of Jamaican field hockey. Events and programmes keeping our veterans connected to the sport they love.</div>
+      <a href="https://jamaicahockeyfederation.org/veterans-corner/" target="_blank" class="program-link">Learn More →</a>
+    </div>
+
+  </div><!-- /.programs-grid -->
+</section>
+
+
+<!-- ================================================================
+     EVENTS SECTION
+     ================================================================
+     Vertical list of upcoming events as 3-column rows:
+       [date block] [event name + details] [status tag]
+
+     To add a new event: copy an .event-row div and update the
+     day, month, name, details, and tag values.
+     ================================================================ -->
+<section id="events">
+  <div class="section-label reveal">What's On</div>
+  <h2 class="reveal">UPCOMING <span class="green">EVENTS</span></h2>
+
+  <div class="events-list reveal">
+
+    <!-- EVENT ROW: ISSA U19 Season -->
+    <div class="event-row">
+      <div class="event-date">
+        <div class="event-day">14</div>
+        <div class="event-month">Mar</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">ISSA U19 Inter-School Field Hockey Season</div>
+        <div class="event-details">Mona Field Hockey Facility, Kingston 7 · Boys &amp; Girls Divisions</div>
+      </div>
+      <span class="event-tag">Active Season</span>
+    </div>
+
+    <!-- EVENT ROW: PAHF Calendar -->
+    <div class="event-row">
+      <div class="event-date">
+        <div class="event-day">APR</div>
+        <div class="event-month">2026</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">Pan American Hockey Federation Calendar Events</div>
+        <div class="event-details">Regional qualifying &amp; PAHF sanctioned tournaments</div>
+      </div>
+      <span class="event-tag">Regional</span>
+    </div>
+
+    <!-- EVENT ROW: Business House League -->
+    <div class="event-row">
+      <div class="event-date">
+        <div class="event-day">JUN</div>
+        <div class="event-month">2026</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">Business House Field Hockey League</div>
+        <div class="event-details">Mona Field Hockey Facility · Corporate Teams Welcome</div>
+      </div>
+      <span class="event-tag">Registration Open</span>
+    </div>
+
+    <!-- EVENT ROW: CAC Games -->
+    <div class="event-row">
+      <div class="event-date">
+        <div class="event-day">AUG</div>
+        <div class="event-month">2026</div>
+      </div>
+      <div class="event-info">
+        <div class="event-name">CAC Games — Jamaica Men's Field Hockey</div>
+        <div class="event-details">Jamaica Men's National Team · Automatically Qualified</div>
+      </div>
+      <span class="event-tag">International</span>
+    </div>
+
+  </div><!-- /.events-list -->
+
+  <div style="margin-top:40px;text-align:center;">
+    <a href="https://jamaicahockeyfederation.org/calendar/" target="_blank" class="btn-outline">Full Calendar</a>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     CONTACT & FOOTER
+     ================================================================
+     3-column grid:
+       Col 1 (.contact-brand)  — JHF name, blurb, social links
+       Col 2 (.contact-col)    — Quick Links list
+       Col 3 (.contact-col)    — Address, phone, email, hours
+
+     .footer-bottom — copyright bar with membership links
+
+     NOTE: Email addresses use Cloudflare encoding in the original.
+     Replace <span class="__cf_email__"> elements with plain text
+     email addresses when hosting outside of Cloudflare.
+     ================================================================ -->
+<section id="contact">
+  <div class="contact-grid reveal">
+
+    <!-- COLUMN 1: Brand blurb + social icons -->
+    <div class="contact-brand">
+      <h3>Jamaica Hockey Federation</h3>
+      <p>Growing the game of field hockey across Jamaica — from school grounds to international arenas. The official governing body of field hockey in Jamaica since 1998.</p>
+      <div class="social-links">
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/HockeyJamaica" target="_blank" class="social-link" title="Facebook">f</a>
+        <!-- Twitter / X -->
+        <a href="https://twitter.com/hockeyjamaica"      target="_blank" class="social-link" title="Twitter">𝕏</a>
+        <!-- Instagram — gradient background applied inline (brand colours) -->
+        <a href="https://www.instagram.com/hockeyjamaica/" target="_blank" class="social-link" title="Instagram"
+           style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);border:none;">▣</a>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: Quick navigation links -->
+    <div class="contact-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li>
+          <a href="#board"  onclick="closeMenu()">Board of Directors</a>
+          <a href="#teams"  onclick="closeMenu()">National Teams</a>
+        </li>
+        <li><a href="#clubs">Field Hockey Clubs</a></li>
+        <li><a href="https://jamaicahockeyfederation.org/mission-and-vision/"  target="_blank">Mission &amp; Vision</a></li>
+        <li><a href="https://jamaicahockeyfederation.org/committees/"          target="_blank">Committees</a></li>
+        <li><a href="https://jamaicahockeyfederation.org/umpires/"             target="_blank">Umpires &amp; Technical</a></li>
+        <li><a href="https://jamaicahockeyfederation.org/press-releases/"      target="_blank">JHF In The Press</a></li>
+        <li><a href="https://jamaicahockeyfederation.org/health-safety/"       target="_blank">Health &amp; Safety</a></li>
+      </ul>
+    </div>
+
+    <!-- COLUMN 3: Contact details -->
+    <div class="contact-col">
+      <h4>Contact Us</h4>
+      <div class="contact-info-item">
+        <span class="contact-info-icon">📍</span>
+        <span class="contact-info-text">Mona Field Hockey Facility<br>PO Box 115, Kingston 7, Jamaica</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-icon">📞</span>
+        <span class="contact-info-text">(876) 702-4497</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-icon">✉️</span>
+        <!-- NOTE: Replace with plain mailto: link if not on Cloudflare -->
+        <span class="contact-info-text">
+          <a href="mailto:info@jamaicahockeyfederation.org">info@jamaicahockeyfederation.org</a>
+        </span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-icon">🕐</span>
+        <span class="contact-info-text">Mon–Sun · 8:30am – 6:00pm</span>
+      </div>
+    </div>
+
+  </div><!-- /.contact-grid -->
+
+  <!-- FOOTER BOTTOM BAR -->
+  <div class="footer-bottom">
+    <span>© 2026 Jamaica Hockey Federation — Field Hockey. All rights reserved.</span>
+    <span>
+      Member:
+      <a href="https://www.fih.hockey"      target="_blank">FIH</a> ·
+      <a href="https://www.panamhockey.org" target="_blank">PAHF</a> ·
+      <a href="https://www.joa.org.jm"      target="_blank">JOA</a>
+    </span>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+     ================================================================
+     All scripts are inline at the bottom of <body> for performance —
+     the HTML fully parses before scripts execute.
+
+     FUNCTIONS:
+       Scroll Reveal     — Uses IntersectionObserver to watch all
+                           .reveal elements. Adds .visible class
+                           (opacity/transform transition) when an
+                           element scrolls 8% into the viewport.
+                           Stagger delay: i * 70ms per element.
+
+       Navbar Scroll     — Increases nav background opacity from
+                           0.95 → 0.99 after 60px of scroll.
+
+       toggleMenu()      — Shows/hides mobile menu by toggling
+                           the .open class on #mobileMenu.
+
+       closeMenu()       — Removes .open from #mobileMenu.
+                           Called by each mobile nav link's onclick.
+
+       showTab(tab, btn) — Switches the active clubs panel:
+                           1. Removes .active from all .clubs-panel
+                           2. Removes .active from all .clubs-tab
+                           3. Adds .active to #tab-{tab} panel
+                           4. Adds .active to the clicked button
+
+     TO ADD A NEW TAB PANEL: add a new .clubs-panel div with a
+     matching id, add a .clubs-tab button, extend showTab() if needed.
+     ================================================================ -->
+<script>
+
+  /* ---------------------------------------------------------------
+     SCROLL REVEAL
+     IntersectionObserver triggers .visible on each .reveal element
+     when it reaches 8% visibility in the viewport.
+     Stagger delay (i * 70ms) creates a cascading entrance effect.
+  --------------------------------------------------------------- */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target); // Animate once only
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+
+  /* ---------------------------------------------------------------
+     NAVBAR SCROLL
+     Darkens the nav background slightly after the user scrolls
+     60px down to improve readability over page content.
+  --------------------------------------------------------------- */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background =
+      window.scrollY > 60
+        ? 'rgba(10,10,10,0.99)'
+        : 'rgba(10,10,10,0.95)';
+  });
+
+
+  /* ---------------------------------------------------------------
+     MOBILE MENU TOGGLE
+     toggleMenu — called by the hamburger button
+     closeMenu  — called by each mobile nav link
+  --------------------------------------------------------------- */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+
+  /* ---------------------------------------------------------------
+     CLUBS TABS
+     showTab(tab, btn) — switches between male/female club panels.
+       tab : string — 'male' or 'female' (matches panel id suffix)
+       btn : HTMLElement — the clicked tab button element
+  --------------------------------------------------------------- */
+  function showTab(tab, btn) {
+    // Deactivate all panels and tabs
+    document.querySelectorAll('.clubs-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.clubs-tab').forEach(t  => t.classList.remove('active'));
+    // Activate the selected panel and button
+    document.getElementById('tab-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+</script>
+</body>
+</html>
